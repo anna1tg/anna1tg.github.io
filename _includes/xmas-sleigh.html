@@ -1,48 +1,51 @@
-<!-- Seasonal: the goat kid and the lamb hop their sleigh along the page as you scroll (1 Dec to 14 Jan). Purely decorative: no clicks blocked, hidden for reduced motion. -->
+<!-- Seasonal (1 Dec to 14 Jan): the goat kid and the lamb travel across the page in their sleigh as you scroll.
+     The sleigh is a 24-frame cut-out from the "Christmas Rescuers" reel (capes and the wish list flutter).
+     Decorative only: no clicks blocked, hidden for reduced motion. ?sleigh=1 forces it outside the season. -->
 <style>
 .xs-sky{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
-.xs-sleigh{position:absolute;left:0;top:0;width:clamp(90px,11vw,170px);will-change:transform;opacity:0;transition:opacity .6s;filter:drop-shadow(0 10px 18px rgba(42,28,24,.28))}
-.xs-sleigh img{display:block;width:100%;height:auto}
-.xs-snow{position:absolute;left:0;top:0;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,237,173,.9);pointer-events:none;animation:xs-fall 1.6s ease-in forwards}
-@keyframes xs-fall{from{opacity:.95;transform:translate(var(--x),var(--y)) scale(1)}to{opacity:0;transform:translate(var(--x),calc(var(--y) + 70px)) scale(.4)}}
+.xs-sleigh{position:absolute;left:0;top:0;width:clamp(110px,13vw,200px);aspect-ratio:260/335;opacity:0;transition:opacity .8s;will-change:transform;
+  background:url("{{ '/assets/img/xmas-sleigh-frames.webp' | relative_url }}") 0 0/600% 400% no-repeat;filter:drop-shadow(0 12px 18px rgba(42,28,24,.3))}
+.xs-snow{position:absolute;left:0;top:0;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,237,173,.9);animation:xs-fall 1.6s ease-in forwards}
+@keyframes xs-fall{from{opacity:.95;transform:translate(var(--x),var(--y)) scale(1)}to{opacity:0;transform:translate(var(--x),calc(var(--y) + 80px)) scale(.4)}}
 @media (prefers-reduced-motion:reduce){.xs-sky{display:none}}
 </style>
-<div class="xs-sky" aria-hidden="true"><div class="xs-sleigh"><img src="{{ '/assets/img/xmas-sleigh.webp' | relative_url }}" alt="" width="420" height="542" decoding="async"></div></div>
+<div class="xs-sky" aria-hidden="true"><div class="xs-sleigh"></div></div>
 <script>
 (function(){
+  var sky=document.querySelector('.xs-sky'); if(!sky) return;
   var d=new Date(), m=d.getMonth(), day=d.getDate();
-  var season=(m===11)||(m===0&&day<=14);
-  var force=/[?&]sleigh=1/.test(location.search);
-  var sky=document.querySelector('.xs-sky');
-  if(!sky) return;
+  var season=(m===11)||(m===0&&day<=14), force=/[?&]sleigh=1/.test(location.search);
   if((!season&&!force)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){ sky.remove(); return; }
-  var sl=sky.querySelector('.xs-sleigh');
-  /* scroll-driven: the sleigh rides along the bottom of the screen as you scroll, hopping, with a puff of snow on every landing */
-  var HOP=150;            /* px of scroll per hop */
-  var cur=null, target=0, lastHop=null, raf=0;
+  var sl=sky.querySelector('.xs-sleigh'), N=24, COLS=6, ROWS=4;
+  var curP=null, lastT=0, frame=0, dir=1, lastSnow=0, x=0, y=0;
   function prog(){ var max=document.documentElement.scrollHeight-innerHeight; return max>0?Math.min(1,Math.max(0,scrollY/max)):0; }
-  function puff(x,y){
-    for(var k=0;k<7;k++){ var s=document.createElement('i'); s.className='xs-snow';
-      s.style.setProperty('--x',(x+(Math.random()-.5)*60)+'px'); s.style.setProperty('--y',(y-Math.random()*14)+'px');
-      sky.appendChild(s); (function(n){ setTimeout(function(){ n.remove(); },1700); })(s); }
+  /* the route: left to right across the screen as the page scrolls, rising and dipping in two long waves */
+  function place(p){
+    var W=innerWidth, H=innerHeight, w=sl.offsetWidth||160, h=w*335/260;
+    x=8+p*(W-w-16);
+    y=H*0.16+(H-h-H*0.2)*(0.5-0.5*Math.cos(p*Math.PI*4));
+    return {w:w,h:h};
   }
-  function render(){
-    raf=0;
-    var W=innerWidth, H=innerHeight, w=sl.offsetWidth||160, h=w*1.29;
-    if(cur===null) cur=target;
-    cur+=(target-cur)*0.18; if(Math.abs(target-cur)<0.5) cur=target;
-    var p=prog(), x=12+p*(W-w-24);
-    var ph=(cur/HOP)%1, hopH=Math.min(70,H*.08);
-    var y=H-h-12-Math.sin(ph*Math.PI)*hopH;
+  function tick(ts){
+    var p=prog(); if(curP===null) curP=p;
+    var moving=Math.abs(p-curP)>0.0005;
+    curP+=(p-curP)*0.12;
+    var s=place(curP);
+    /* frames ping-pong: faster while travelling, gentle idle otherwise */
+    if(ts-lastT>(moving?60:120)){ lastT=ts; frame+=dir; if(frame>=N-1||frame<=0) dir=-dir; }
+    sl.style.backgroundPosition=((frame%COLS)*100/(COLS-1))+'% '+(Math.floor(frame/COLS)*100/(ROWS-1))+'%';
     sl.style.transform='translate('+x+'px,'+y+'px)';
-    var hop=Math.floor(cur/HOP);
-    if(lastHop!==null&&hop!==lastHop) puff(x+w/2,H-14);
-    lastHop=hop;
-    if(cur!==target) raf=requestAnimationFrame(render);
+    if(moving&&ts-lastSnow>70){ lastSnow=ts;
+      var f=document.createElement('i'); f.className='xs-snow';
+      f.style.setProperty('--x',(x+s.w*(0.2+Math.random()*0.6))+'px'); f.style.setProperty('--y',(y+s.h*0.9)+'px');
+      sky.appendChild(f); setTimeout(function(){ f.remove(); },1700);
+    }
+    requestAnimationFrame(tick);
   }
-  function onScroll(){ target=scrollY; if(!raf) raf=requestAnimationFrame(render); }
-  addEventListener('scroll',onScroll,{passive:true});
-  addEventListener('resize',onScroll);
-  target=scrollY; render(); sl.style.opacity=1;
+  function start(){
+    var img=new Image(); img.onload=function(){ sl.style.opacity=1; requestAnimationFrame(tick); };
+    img.src="{{ '/assets/img/xmas-sleigh-frames.webp' | relative_url }}";
+  }
+  if(document.readyState==='complete') start(); else addEventListener('load',start);
 })();
 </script>

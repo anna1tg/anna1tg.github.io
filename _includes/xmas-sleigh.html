@@ -1,0 +1,42 @@
+<!-- Seasonal: the goat kid and the lamb fly their sleigh across the page (1 Dec to 14 Jan). Purely decorative: no clicks blocked, hidden for reduced motion. -->
+<style>
+.xs-sky{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.xs-sleigh{position:absolute;left:0;top:0;width:clamp(120px,15vw,220px);will-change:transform;opacity:0;filter:drop-shadow(0 10px 18px rgba(42,28,24,.28))}
+.xs-sleigh img{display:block;width:100%;height:auto}
+.xs-snow{position:absolute;left:0;top:0;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,237,173,.9);pointer-events:none;animation:xs-fall 1.6s ease-in forwards}
+@keyframes xs-fall{from{opacity:.95;transform:translate(var(--x),var(--y)) scale(1)}to{opacity:0;transform:translate(var(--x),calc(var(--y) + 70px)) scale(.4)}}
+@media (prefers-reduced-motion:reduce){.xs-sky{display:none}}
+</style>
+<div class="xs-sky" aria-hidden="true"><div class="xs-sleigh"><img src="{{ '/assets/img/xmas-sleigh.webp' | relative_url }}" alt="" width="420" height="542" decoding="async"></div></div>
+<script>
+(function(){
+  var d=new Date(), m=d.getMonth(), day=d.getDate();
+  var season=(m===11)||(m===0&&day<=14);
+  var force=/[?&]sleigh=1/.test(location.search);
+  if(!season&&!force){ var s=document.querySelector('.xs-sky'); if(s) s.remove(); return; }
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var sky=document.querySelector('.xs-sky'), sl=sky.querySelector('.xs-sleigh');
+  var DUR=9000, PAUSE=45000;
+  function fly(){
+    var W=innerWidth, H=innerHeight, w=sl.offsetWidth||160, h=w*1.29;
+    var y0=H*(0.12+Math.random()*0.25), amp=Math.min(40,H*.05), t0=null, lastSnow=0;
+    sl.style.opacity=1;
+    function step(ts){
+      if(t0===null) t0=ts;
+      var p=(ts-t0)/DUR; if(p>1){ sl.style.opacity=0; setTimeout(fly,PAUSE); return; }
+      var x=-w+(W+2*w)*p, y=y0+Math.sin(p*Math.PI*3)*amp - p*H*0.06;
+      sl.style.transform='translate('+x+'px,'+y+'px)';
+      if(ts-lastSnow>70){ lastSnow=ts;
+        var s=document.createElement('i'); s.className='xs-snow';
+        s.style.setProperty('--x',(x+w*0.15+Math.random()*w*0.2)+'px');
+        s.style.setProperty('--y',(y+h*0.85+Math.random()*10)+'px');
+        sky.appendChild(s); setTimeout(function(){ s.remove(); },1700);
+      }
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function start(){ setTimeout(fly,1800); }
+  if(document.readyState==='complete') start(); else addEventListener('load',start);
+})();
+</script>

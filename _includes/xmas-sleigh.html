@@ -1,7 +1,7 @@
-<!-- Seasonal: the goat kid and the lamb fly their sleigh across the page (1 Dec to 14 Jan). Purely decorative: no clicks blocked, hidden for reduced motion. -->
+<!-- Seasonal: the goat kid and the lamb hop their sleigh along the page as you scroll (1 Dec to 14 Jan). Purely decorative: no clicks blocked, hidden for reduced motion. -->
 <style>
 .xs-sky{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
-.xs-sleigh{position:absolute;left:0;top:0;width:clamp(120px,15vw,220px);will-change:transform;opacity:0;filter:drop-shadow(0 10px 18px rgba(42,28,24,.28))}
+.xs-sleigh{position:absolute;left:0;top:0;width:clamp(90px,11vw,170px);will-change:transform;opacity:0;transition:opacity .6s;filter:drop-shadow(0 10px 18px rgba(42,28,24,.28))}
 .xs-sleigh img{display:block;width:100%;height:auto}
 .xs-snow{position:absolute;left:0;top:0;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,237,173,.9);pointer-events:none;animation:xs-fall 1.6s ease-in forwards}
 @keyframes xs-fall{from{opacity:.95;transform:translate(var(--x),var(--y)) scale(1)}to{opacity:0;transform:translate(var(--x),calc(var(--y) + 70px)) scale(.4)}}
@@ -13,30 +13,36 @@
   var d=new Date(), m=d.getMonth(), day=d.getDate();
   var season=(m===11)||(m===0&&day<=14);
   var force=/[?&]sleigh=1/.test(location.search);
-  if(!season&&!force){ var s=document.querySelector('.xs-sky'); if(s) s.remove(); return; }
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var sky=document.querySelector('.xs-sky'), sl=sky.querySelector('.xs-sleigh');
-  var DUR=9000, PAUSE=45000;
-  function fly(){
-    var W=innerWidth, H=innerHeight, w=sl.offsetWidth||160, h=w*1.29;
-    var y0=H*(0.12+Math.random()*0.25), amp=Math.min(40,H*.05), t0=null, lastSnow=0;
-    sl.style.opacity=1;
-    function step(ts){
-      if(t0===null) t0=ts;
-      var p=(ts-t0)/DUR; if(p>1){ sl.style.opacity=0; setTimeout(fly,PAUSE); return; }
-      var x=-w+(W+2*w)*p, y=y0+Math.sin(p*Math.PI*3)*amp - p*H*0.06;
-      sl.style.transform='translate('+x+'px,'+y+'px)';
-      if(ts-lastSnow>70){ lastSnow=ts;
-        var s=document.createElement('i'); s.className='xs-snow';
-        s.style.setProperty('--x',(x+w*0.15+Math.random()*w*0.2)+'px');
-        s.style.setProperty('--y',(y+h*0.85+Math.random()*10)+'px');
-        sky.appendChild(s); setTimeout(function(){ s.remove(); },1700);
-      }
-      requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
+  var sky=document.querySelector('.xs-sky');
+  if(!sky) return;
+  if((!season&&!force)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){ sky.remove(); return; }
+  var sl=sky.querySelector('.xs-sleigh');
+  /* scroll-driven: the sleigh rides along the bottom of the screen as you scroll, hopping, with a puff of snow on every landing */
+  var HOP=150;            /* px of scroll per hop */
+  var cur=null, target=0, lastHop=null, raf=0;
+  function prog(){ var max=document.documentElement.scrollHeight-innerHeight; return max>0?Math.min(1,Math.max(0,scrollY/max)):0; }
+  function puff(x,y){
+    for(var k=0;k<7;k++){ var s=document.createElement('i'); s.className='xs-snow';
+      s.style.setProperty('--x',(x+(Math.random()-.5)*60)+'px'); s.style.setProperty('--y',(y-Math.random()*14)+'px');
+      sky.appendChild(s); (function(n){ setTimeout(function(){ n.remove(); },1700); })(s); }
   }
-  function start(){ setTimeout(fly,1800); }
-  if(document.readyState==='complete') start(); else addEventListener('load',start);
+  function render(){
+    raf=0;
+    var W=innerWidth, H=innerHeight, w=sl.offsetWidth||160, h=w*1.29;
+    if(cur===null) cur=target;
+    cur+=(target-cur)*0.18; if(Math.abs(target-cur)<0.5) cur=target;
+    var p=prog(), x=12+p*(W-w-24);
+    var ph=(cur/HOP)%1, hopH=Math.min(70,H*.08);
+    var y=H-h-12-Math.sin(ph*Math.PI)*hopH;
+    sl.style.transform='translate('+x+'px,'+y+'px)';
+    var hop=Math.floor(cur/HOP);
+    if(lastHop!==null&&hop!==lastHop) puff(x+w/2,H-14);
+    lastHop=hop;
+    if(cur!==target) raf=requestAnimationFrame(render);
+  }
+  function onScroll(){ target=scrollY; if(!raf) raf=requestAnimationFrame(render); }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  target=scrollY; render(); sl.style.opacity=1;
 })();
 </script>

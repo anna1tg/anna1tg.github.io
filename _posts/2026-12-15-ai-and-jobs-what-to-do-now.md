@@ -32,7 +32,7 @@ I'm Anna Aleshko, a creative director and marketer. In this article: a short sum
 
 **3. Build the skills automation touches least.** Problem solving, communication, leadership, managing people and processes, influencing others. Adaptability is valued too (demand up fivefold), as are willingness to learn, resilience and curiosity (up threefold). These skills help you move into a new field, not just hold on to the current one.
 
-> **My example.** My first serious job was in marketing at the Premier Palace hotel in Kyiv. The tools have changed several times since then, but the core skill is the same: understanding who the work is for and what they should feel. That is what separates my work from "just a generated picture".
+> **My example.** I started out in marketing. The tools have changed several times since then, but the core skill is the same: understanding who the work is for and what they should feel. That is what separates my work from "just a generated picture".
 
 **4. Find a neighbouring occupation and check the path to it.** For each option, find out four things: is demand growing, how much do your skills overlap, will your pay hold, how long will training take. An example from the report: an office assistant can become a project manager with a 58% skill overlap and a big pay rise, but needs a degree and a project management certificate.
 

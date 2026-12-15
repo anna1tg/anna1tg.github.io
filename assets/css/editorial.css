@@ -198,3 +198,65 @@ footer{border-top:1px solid var(--rule);font-size:11px;color:var(--muted)}
   .card{border-right:0}
   .logos{grid-template-columns:1fr 1fr}
 }
+
+/* positioning line under the name, and the three pillars in About */
+.hero .tagline{position:absolute;z-index:2;left:0;right:0;bottom:clamp(78px,11vh,120px);margin:0;padding-inline:24px;text-align:center;color:#fff;font-size:13px;font-weight:400;letter-spacing:var(--track);text-transform:uppercase;text-shadow:0 1px 16px rgba(0,0,0,.5)}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:0 0 40px;border-top:1px solid var(--ink);padding-top:22px}
+.pillars h3{margin:0 0 8px;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.pillars p{margin:0;color:var(--muted);font-size:14px}
+@media (max-width:600px){
+  .pillars{grid-template-columns:1fr;gap:20px}
+  .hero .tagline{bottom:96px;font-size:11px;line-height:1.6}
+  .hero .name{bottom:150px}
+}
+
+/* =========================================================
+   PAPER LAYER (Anna, 15 Dec): papier-mache / paper-craft, old-school.
+   Warm paper with fibre grain, torn paper edges between sections (straight, never tilted),
+   hand-drawn ink marks in cherry. Placeholders until Anna's own scans replace them:
+   /images/paper/ (see HOW-TO).
+   ========================================================= */
+:root{
+  --ink:#2A1C18;--choc:#2A1C18;--muted:#776861;--rule:rgba(42,28,24,.16);
+  --paper-a:#F6F1E7;--paper-b:#EDE4D3;--kraft:#D9C7A7;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --fibres:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .35' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .27 0 0 0 .3 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --torn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 24' preserveAspectRatio='none'%3E%3Cpath d='M0 24V12l18-3 14 5 21-6 16 4 23-5 11 6 27-4 19 3 15-6 24 5 13-3 26 4 17-5 22 6 12-4 25 2 18-6 20 5 16-3 28 4 14-5 21 5 17-4 23 3 12-6 26 6 15-3 19 4 24-5 13 3 22-2 18 5 25-6 14 4 20-3 27 5 11-4 23 2 16-5 21 6 19-4 14 3 28-5 17 4 22-3 13 5 24-6 18 4 15-2 26 3 12-5 21 6 23-4 17 2 19-5 14 4 25-3 16 5 22-6 13 3 27 4 18-5 20 3 15-4 24 6 11-3 26 2 19-5 22 4 14-3 23 5 17-6 21 4 16-2 28 3 12-5 24 6 18-4 13 3 25-5 V24Z'/%3E%3C/svg%3E");
+}
+body{background-color:var(--paper-a);background-image:var(--grain),var(--fibres);color:var(--ink)}
+.about,.services,.collab,.clients-sec,.dev,.road,.rates,.book,.journal,.work{background-color:var(--paper-a);background-image:var(--grain),var(--fibres);border-top:0;position:relative}
+.services,.clients-sec,.road,.journal{background-color:var(--paper-b)}
+.rates{background-color:var(--kraft)}
+/* each sheet sits on the one before it with a torn top edge */
+.work,.about,.services,.collab,.clients-sec,.dev,.road,.rates,.book,.journal,section.contact,footer{
+  margin-top:-14px;
+  -webkit-mask:var(--torn) top/100% 16px no-repeat,linear-gradient(#000,#000) 0 15px/100% calc(100% - 15px) no-repeat;
+          mask:var(--torn) top/100% 16px no-repeat,linear-gradient(#000,#000) 0 15px/100% calc(100% - 15px) no-repeat;
+  filter:drop-shadow(0 -2px 2px rgba(42,28,24,.10))}
+footer{background-color:var(--paper-b);background-image:var(--grain)}
+/* photos and films are printed and pasted: paper margin + soft lift */
+.about figure,.collab figure,.reel video,.road-reels .grade,.book-reel,.dev .reels video{background:#fbf8f1;padding:10px;box-shadow:0 1px 0 rgba(42,28,24,.08),0 14px 22px -14px rgba(42,28,24,.45)}
+.about figure img,.collab figure img{height:100%}
+.gallery figure{box-shadow:inset 0 0 0 1px rgba(42,28,24,.06)}
+.gallery .cap{background:none}
+/* hand-drawn ink underline under section titles */
+.h2::after{content:"";display:block;width:min(220px,60%);height:12px;margin:14px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 12'%3E%3Cpath d='M3 8c22-4 41-5 63-3s38 3 60-1 52-4 91 0' fill='none' stroke='%238E1825' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M18 10c30-2 70-3 110-2' fill='none' stroke='%238E1825' stroke-width='1.2' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.collab .h2::after,.dev .h2::after,.book .h2::after{margin-left:0}
+.contact .h2::after{filter:brightness(3)}
+.hero .name::after{display:none}
+/* old-school details: cherry ink for small marks, buttons like printed labels */
+.pill.solid,.btn.primary{background:var(--ink)}
+.f.on{text-decoration-color:var(--cherry)}
+.discover,.small-link{text-decoration-color:var(--cherry)}
+.about .lead i{color:var(--cherry)}
+.card.hl{background:var(--paper-a)}
+.cards{border-top-color:var(--ink)}
+.cal,.stats a{background:#fbf8f1;box-shadow:0 12px 20px -16px rgba(42,28,24,.5)}
+.days button.ok{background:#fff}
+section.contact img{filter:sepia(.45) grayscale(.3) brightness(.5)}
+@media (max-width:600px){
+  .hero .pill.badge:first-child{display:none}
+  .hero .name{bottom:178px}
+  .hero .tagline{bottom:112px}
+}
+@media (prefers-reduced-motion:no-preference){.h2::after{transition:width .6s}}

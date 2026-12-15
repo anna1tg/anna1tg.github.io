@@ -1,0 +1,262 @@
+/* Editorial layer (Dec 2026), loaded after home.css and style.css on every page.
+   Direction: quiet luxury, in the spirit of fashion-house sites (Anna's reference).
+   - White page, black ink, the work does the talking: big edge-to-edge images and films.
+   - The name is a wordmark (Playfair Display, uppercase, wide tracking).
+   - Everything else is small, light, uppercase Jost with generous tracking. Jost has Cyrillic.
+   - No pills, no rounded corners, no sparkles, no italic accent words, no colour blocks. */
+:root{
+  --cream:#FFFFFF;
+  --paper:#FAF8F5;
+  --ink:#111111;
+  --choc:#111111;
+  --muted:#6E6A67;
+  --rule:rgba(17,17,17,.12);
+  --sans:"Jost","Helvetica Neue",Arial,sans-serif;
+  --serif:"Jost","Helvetica Neue",Arial,sans-serif;
+  --mark:"Playfair Display",Georgia,serif;
+  --track:.16em;
+}
+body{background:#fff;color:var(--ink);font-family:var(--sans);font-weight:300;font-size:15px;line-height:1.7}
+:focus-visible{border-radius:0}
+b,strong,dt{font-weight:500}
+
+/* ---------- small uppercase system ---------- */
+.eyebrow,.label,.links,.f,.pill,.btn,.logos span,.gallery small,.posts time,.post-list time,footer,
+.facts dt,.stats span,.card .t,.dow span,.who label{font-family:var(--sans);font-size:12px;font-weight:400;letter-spacing:var(--track);text-transform:uppercase}
+.eyebrow,.label{color:var(--muted);margin-bottom:18px}
+
+/* headings: centred, modest, tracked — the pictures are the headline */
+.h2,.page-title,.rate-head h2,.contact h2{font-family:var(--sans);font-weight:400;text-transform:uppercase;letter-spacing:.12em;line-height:1.25;font-size:clamp(22px,2.2vw,32px)}
+.h2 i{font-style:normal;font-weight:400}
+.head{flex-direction:column;align-items:center;text-align:center;gap:18px}
+.head>div:first-child{display:flex;flex-direction:column;align-items:center}
+.filters{justify-content:center}
+.head p{text-align:center}
+.page-title{font-size:clamp(28px,3.4vw,46px);max-width:none}
+.post-title{font-family:var(--mark);font-weight:400;letter-spacing:0;line-height:1.1}
+.posts h3,.pl-title,.rows h3,.logos b,.gallery b,.stats b,.card .price,.cal-top b,.road-reels figcaption h3,.stops li h3,ul.rates h3,ul.rates .price,.prose h2,.prose h3{font-family:var(--sans);font-weight:400}
+.logo{font-family:var(--mark);font-weight:500;text-transform:uppercase;letter-spacing:.18em;font-size:16px}
+
+/* ---------- buttons: black rectangle or underlined text ---------- */
+.pill,.btn,.f,.time,.nav-btn,.days button,.who input,.cal,.card,.stats a,.done,.post-cta,.contact,
+.gallery figure,.about figure,.collab figure,.reel video,.grade,.post-cover,.prose img,.prose pre,.prose code{border-radius:0!important}
+.pill,.btn{height:44px;padding:0 26px;gap:10px}
+.pill span[aria-hidden],.btn span[aria-hidden]{display:none}
+.pill.solid,.btn.primary{background:var(--ink);color:#fff}
+.pill.solid:hover,.btn.primary:hover{background:#333}
+.pill.line,.btn.ghost{border:1px solid var(--ink);background:none;color:var(--ink)}
+.pill.line:hover,.btn.ghost:hover{background:var(--ink);color:#fff}
+.f{border:0;background:none;padding:0 10px;height:32px;color:var(--muted)}
+.f.on{background:none!important;color:var(--ink)!important;text-decoration:underline;text-underline-offset:8px}
+.discover,.small-link{font-size:12px;letter-spacing:var(--track);text-transform:uppercase;text-decoration:underline;text-underline-offset:8px;font-weight:400}
+.small-link{color:var(--ink)}
+
+/* ---------- hero: a triptych of fashion films ---------- */
+.hero{height:100svh;min-height:620px;max-height:1000px;background:#000}
+.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 25%,rgba(0,0,0,0) 70%,rgba(0,0,0,.45))}
+.reel3{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.reel3 video{width:100%;height:100%;object-fit:cover;display:block}
+.hero .name{z-index:2;top:auto;bottom:clamp(110px,16vh,170px);font-family:var(--mark);font-weight:400;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(34px,6.4vw,104px);line-height:1;color:#fff;padding-left:.14em}
+.hero .links{gap:28px}
+.hero .links a{opacity:1}
+.hero .pill.ghost{border:0;color:#fff;padding:0 12px}
+.hero .pill.solid{background:#fff;color:var(--ink)}
+.hero .pill.solid:hover{background:#e9e9e9}
+.hero .foot{position:relative;justify-content:flex-start;gap:28px;align-items:center}
+.hero .pill.badge{background:none;color:#fff;height:auto;padding:0;font-size:11px}
+.hero .pill.badge.cap{margin-left:auto;opacity:.8}
+.hero .discover{position:absolute;left:50%;transform:translateX(-50%);color:#fff}
+.hero .bg,.hero .cut{display:none}
+
+/* ---------- work: edge to edge ---------- */
+.work{padding:clamp(72px,8vw,120px) 0 clamp(72px,8vw,120px)}
+.work>.wrap{max-width:none}
+.work .head{padding-inline:24px}
+.gallery{gap:3px;grid-auto-flow:dense}
+.gallery li.big{grid-column:span 2;grid-row:span 2}
+.gallery li.big a{height:100%;display:flex;flex-direction:column}
+.gallery li.big figure{flex:1;aspect-ratio:auto;min-height:0;position:relative}
+.gallery li.big figure>*{position:absolute;inset:0}
+.gallery li.wide{grid-column:span 2}
+.gallery li.wide figure{aspect-ratio:auto;height:0;padding-bottom:calc(62.5% - 1.9px);position:relative}
+.gallery li.wide figure>*{position:absolute;inset:0}
+.gallery .cap{align-items:center;text-align:center;padding:14px 8px 26px;gap:2px}
+.gallery b{font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.gallery small{font-size:11px}
+.gallery a:hover img{transform:scale(1.02)}
+.more{justify-content:center;border-top:0;margin-top:24px;padding-inline:24px}
+.more span{margin-right:0;width:100%;text-align:center}
+
+/* ---------- sections ---------- */
+.about,.services,.collab,.clients-sec,.dev,.road,.rates,.book,.journal{background:#fff;color:var(--ink);border-top:1px solid var(--rule)}
+.about .lead{font-family:var(--mark);font-weight:400;font-size:clamp(26px,2.6vw,38px);line-height:1.3}
+.about .lead i{font-style:italic;color:var(--ink)}
+.cols p,.collab .lede,.dev .txt p{color:var(--muted)}
+.facts,.formats,.dev ul{border-top-color:var(--ink)}
+
+.rows{border-top-color:var(--ink);max-width:980px;margin-inline:auto}
+.rows .n{font-size:12px;letter-spacing:var(--track)}
+.rows h3{font-size:clamp(17px,1.5vw,20px);letter-spacing:.12em;text-transform:uppercase}
+
+.collab .h2,.dev .h2{font-size:clamp(22px,2.2vw,32px)}
+.stats a{border-color:var(--rule)}
+.stats b{font-size:28px}
+
+.logos{border-top:0;grid-template-columns:repeat(5,minmax(0,1fr))}
+.logos li{border-right:0!important;align-items:center;text-align:center;padding:20px 0 0!important}
+.logos li>*{align-items:center}
+.logos b{font-family:var(--mark);text-transform:uppercase;letter-spacing:.14em;font-size:clamp(16px,1.4vw,20px)}
+.clients-sec .eyebrow{text-align:center}
+
+.dev li{font-size:14px}
+
+.road-tip{width:7px;height:7px;background:var(--ink);font-size:0;color:transparent}
+.road-svg path{stroke:var(--ink);stroke-width:1}
+.stops li::before{border-radius:0!important;border-color:var(--ink)!important}
+.stops li.lit::before{background:var(--ink)!important}
+.stops li b,.road-reels figcaption b{color:var(--muted);font-weight:400;font-size:12px;letter-spacing:var(--track)}
+.road-reels figcaption{text-align:center}
+.road-reels figcaption h3{font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin:4px 0}
+
+/* bundles: white price sheet */
+.rates .eyebrow{color:var(--muted)}
+.rates .head p,.fine{color:var(--muted)}
+.fine{text-align:center}
+.fine a{color:var(--ink)}
+.cards{gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.card,.card.hl{background:none;color:var(--ink);border:0;border-right:1px solid var(--rule);padding:32px 28px 28px;text-align:center;align-items:center}
+.card:last-child{border-right:0}
+.card .t{opacity:1;color:var(--muted)}
+.card .price{font-size:40px;font-weight:300}
+.card .price small{font-family:var(--sans);font-size:12px;letter-spacing:var(--track);text-transform:uppercase}
+.inc{border-top:0;opacity:1;width:100%}
+.inc li,.card.hl .inc li{border-bottom:0;padding:4px 0;font-size:14px;color:var(--muted)}
+.card .pill{align-self:center}
+.card .pill.ghost{border:1px solid var(--ink);color:var(--ink)}
+.card .pill.ghost:hover{background:var(--ink);color:#fff}
+.card.hl .t{color:var(--ink)}
+
+/* booking */
+.cal{background:#fff;border-color:var(--rule)}
+.cal-top b{font-size:14px;letter-spacing:var(--track);text-transform:uppercase}
+.days button{width:100%;max-width:46px;font-family:var(--sans);font-weight:400}
+.days button.ok{background:none;border:1px solid var(--rule)}
+.days button.ok:hover{border-color:var(--ink);background:none}
+.days button.on{background:var(--ink);border-color:var(--ink)}
+.time.on{background:var(--ink)}
+.book .intro .price-line{font-size:12px;letter-spacing:var(--track);text-transform:uppercase;font-weight:500}
+.done{background:#f4f4f4;color:var(--ink)}
+
+/* journal & article lists */
+.posts,.post-list{border-top-color:var(--ink)}
+.posts h3,.pl-title{font-family:var(--mark);font-size:clamp(20px,1.9vw,26px);line-height:1.3}
+.posts .arr,.pl-arrow{color:var(--ink)}
+.posts a:hover h3,.post-list a:hover .pl-title{color:var(--muted)}
+
+/* inner pages */
+.top{background:#fff}
+.links a[aria-current="page"]{color:var(--ink);text-decoration:underline;text-underline-offset:8px}
+ul.rates h3{font-size:16px;letter-spacing:.1em;text-transform:uppercase}
+ul.rates .price{font-size:18px}
+ul.rates li.is-highlight{background:#f6f6f6;box-shadow:-24px 0 0 #f6f6f6,24px 0 0 #f6f6f6;border-color:var(--ink)}
+ul.rates li.is-highlight h3,ul.rates li.is-highlight .price{color:var(--ink)}
+.prose a,.lede a{color:var(--ink)}
+.prose li::marker{color:var(--muted)}
+.prose blockquote{border-left-color:var(--ink)}
+.post-cta,div.contact{background:#111}
+
+/* contact */
+section.contact{background:#000}
+section.contact img{filter:grayscale(1) brightness(.45)}
+.contact .h2{font-size:clamp(24px,3vw,44px);color:#fff}
+.contact .pill.solid{background:#fff;color:var(--ink)}
+.contact .pill.ghost{border:1px solid rgba(255,255,255,.7)}
+.contact .mail{font-size:13px;letter-spacing:var(--track);text-transform:uppercase}
+footer{border-top:1px solid var(--rule);font-size:11px;color:var(--muted)}
+
+@media (max-width:1000px){
+  .gallery li.big{grid-column:span 2;grid-row:auto}
+  .gallery li.big figure{aspect-ratio:4/5}
+  .gallery li.big figure>*{position:static}
+  .gallery li.wide{grid-column:auto}
+  .gallery li.wide figure{height:auto;padding:0;aspect-ratio:4/5}
+  .gallery li.wide figure>*{position:static}
+  .card:nth-child(2n){border-right:0}
+  .card{border-bottom:1px solid var(--rule)}
+  .logos{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .reel3{grid-template-columns:1fr}
+  .reel3 video+video{display:none}
+  .hero{height:92svh}
+  .hero .name{font-size:11vw;white-space:normal;bottom:120px;letter-spacing:.1em}
+  .hero .foot{flex-direction:column;gap:8px}
+  .hero .pill.badge.cap{display:none}
+  .hero .discover{position:static;transform:none;order:3;margin-top:10px}
+  .gallery{gap:2px}
+  .gallery small{display:none}
+  .card{border-right:0}
+  .logos{grid-template-columns:1fr 1fr}
+}
+
+/* positioning line under the name, and the three pillars in About */
+.hero .tagline{position:absolute;z-index:2;left:0;right:0;bottom:clamp(78px,11vh,120px);margin:0;padding-inline:24px;text-align:center;color:#fff;font-size:13px;font-weight:400;letter-spacing:var(--track);text-transform:uppercase;text-shadow:0 1px 16px rgba(0,0,0,.5)}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:0 0 40px;border-top:1px solid var(--ink);padding-top:22px}
+.pillars h3{margin:0 0 8px;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.pillars p{margin:0;color:var(--muted);font-size:14px}
+@media (max-width:600px){
+  .pillars{grid-template-columns:1fr;gap:20px}
+  .hero .tagline{bottom:96px;font-size:11px;line-height:1.6}
+  .hero .name{bottom:150px}
+}
+
+/* =========================================================
+   PAPER LAYER (Anna, 15 Dec): papier-mache / paper-craft, old-school.
+   Warm paper with fibre grain, torn paper edges between sections (straight, never tilted),
+   hand-drawn ink marks in cherry. Placeholders until Anna's own scans replace them:
+   /images/paper/ (see HOW-TO).
+   ========================================================= */
+:root{
+  --ink:#2A1C18;--choc:#2A1C18;--muted:#776861;--rule:rgba(42,28,24,.16);
+  --paper-a:#F6F1E7;--paper-b:#EDE4D3;--kraft:#D9C7A7;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --fibres:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .35' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .27 0 0 0 .3 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --torn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 24' preserveAspectRatio='none'%3E%3Cpath d='M0 24V12l18-3 14 5 21-6 16 4 23-5 11 6 27-4 19 3 15-6 24 5 13-3 26 4 17-5 22 6 12-4 25 2 18-6 20 5 16-3 28 4 14-5 21 5 17-4 23 3 12-6 26 6 15-3 19 4 24-5 13 3 22-2 18 5 25-6 14 4 20-3 27 5 11-4 23 2 16-5 21 6 19-4 14 3 28-5 17 4 22-3 13 5 24-6 18 4 15-2 26 3 12-5 21 6 23-4 17 2 19-5 14 4 25-3 16 5 22-6 13 3 27 4 18-5 20 3 15-4 24 6 11-3 26 2 19-5 22 4 14-3 23 5 17-6 21 4 16-2 28 3 12-5 24 6 18-4 13 3 25-5 V24Z'/%3E%3C/svg%3E");
+}
+body{background-color:var(--paper-a);background-image:var(--grain),var(--fibres);color:var(--ink)}
+.about,.services,.collab,.clients-sec,.dev,.road,.rates,.book,.journal,.work{background-color:var(--paper-a);background-image:var(--grain),var(--fibres);border-top:0;position:relative}
+.services,.clients-sec,.road,.journal{background-color:var(--paper-b)}
+.rates{background-color:var(--kraft)}
+/* each sheet sits on the one before it with a torn top edge */
+.work,.about,.services,.collab,.clients-sec,.dev,.road,.rates,.book,.journal,section.contact,footer{
+  margin-top:-14px;
+  -webkit-mask:var(--torn) top/100% 16px no-repeat,linear-gradient(#000,#000) 0 15px/100% calc(100% - 15px) no-repeat;
+          mask:var(--torn) top/100% 16px no-repeat,linear-gradient(#000,#000) 0 15px/100% calc(100% - 15px) no-repeat;
+  filter:drop-shadow(0 -2px 2px rgba(42,28,24,.10))}
+footer{background-color:var(--paper-b);background-image:var(--grain)}
+/* photos and films are printed and pasted: paper margin + soft lift */
+.about figure,.collab figure,.reel video,.road-reels .grade,.book-reel,.dev .reels video{background:#fbf8f1;padding:10px;box-shadow:0 1px 0 rgba(42,28,24,.08),0 14px 22px -14px rgba(42,28,24,.45)}
+.about figure img,.collab figure img{height:100%}
+.gallery figure{box-shadow:inset 0 0 0 1px rgba(42,28,24,.06)}
+.gallery .cap{background:none}
+/* hand-drawn ink underline under section titles */
+.h2::after{content:"";display:block;width:min(220px,60%);height:12px;margin:14px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 12'%3E%3Cpath d='M3 8c22-4 41-5 63-3s38 3 60-1 52-4 91 0' fill='none' stroke='%238E1825' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M18 10c30-2 70-3 110-2' fill='none' stroke='%238E1825' stroke-width='1.2' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.collab .h2::after,.dev .h2::after,.book .h2::after{margin-left:0}
+.contact .h2::after{filter:brightness(3)}
+.hero .name::after{display:none}
+/* old-school details: cherry ink for small marks, buttons like printed labels */
+.pill.solid,.btn.primary{background:var(--ink)}
+.f.on{text-decoration-color:var(--cherry)}
+.discover,.small-link{text-decoration-color:var(--cherry)}
+.about .lead i{color:var(--cherry)}
+.card.hl{background:var(--paper-a)}
+.cards{border-top-color:var(--ink)}
+.cal,.stats a{background:#fbf8f1;box-shadow:0 12px 20px -16px rgba(42,28,24,.5)}
+.days button.ok{background:#fff}
+section.contact img{filter:sepia(.45) grayscale(.3) brightness(.5)}
+@media (max-width:600px){
+  .hero .pill.badge:first-child{display:none}
+  .hero .name{bottom:178px}
+  .hero .tagline{bottom:112px}
+}
+@media (prefers-reduced-motion:no-preference){.h2::after{transition:width .6s}}

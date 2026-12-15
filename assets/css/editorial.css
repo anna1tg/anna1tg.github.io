@@ -1,0 +1,169 @@
+/* Editorial layer (Dec 2026), loaded after home.css and style.css on every page.
+   Goal: look made by a person, not a template.
+   - Anna's own display face from her brand kit: Barlow Condensed, set big and tight (Fira Sans Extra Condensed fills in the Cyrillic letters).
+     Playfair italic stays only for a few quiet accents (lead word, article lede).
+   - No pills, no rounded cards, no sparkles: square corners, hairlines, a visible grid.
+   - Sections are numbered like an index: (01) About, (02) Work ...
+   - Colour blocks from the kit (cherry + butter, powder blue) instead of beige on beige. */
+:root{
+  --display:"Barlow Condensed","Fira Sans Extra Condensed","Arial Narrow",sans-serif;
+  --serif:"Barlow Condensed","Fira Sans Extra Condensed","Arial Narrow",sans-serif;
+  --italic:"Playfair Display",Georgia,serif;
+  --butter:#FFEDAD;
+  --powder:#C8D9EC;
+  --cream:#F3EEE6;
+}
+:focus-visible{border-radius:0}
+
+/* ---------- type ---------- */
+.h2,.page-title,.contact h2,.rate-head h2,.post-title{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:.88}
+.h2{font-size:clamp(48px,7.4vw,118px)}
+.h2 i{font-style:normal;font-weight:800}
+.page-title{font-size:clamp(56px,9vw,140px);max-width:none}
+.post-title{text-transform:none;font-weight:700;line-height:.95;font-size:clamp(42px,6vw,84px)}
+.logo{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:20px}
+.post-lede,.prose blockquote{font-family:var(--italic)}
+.prose h2,.prose h3{font-weight:700}
+.prose h2{font-size:clamp(30px,3vw,40px)}
+.about .lead{font-family:var(--display);font-weight:600;font-size:clamp(32px,3.6vw,54px);line-height:1.02;letter-spacing:-.005em}
+.about .lead i{font-family:var(--italic);font-weight:400;text-transform:none}
+
+/* index labels: (01) ABOUT */
+body{counter-reset:sec}
+.eyebrow,.label{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.08em;color:var(--ink)}
+.eyebrow:first-of-type::before{counter-increment:sec;content:"(" counter(sec,decimal-leading-zero) ")";margin-right:10px;color:var(--cherry);font-variant-numeric:tabular-nums}
+.rates .eyebrow,.contact .eyebrow{color:inherit}
+section.rates .eyebrow::before{color:var(--butter)}
+
+/* ---------- buttons: square, no pills ---------- */
+.pill,.btn,.f,.time,.nav-btn,.days button,.who input,.cal,.card,.stats a,.done,.post-cta,.contact,
+.gallery figure,.about figure,.collab figure,.reel video,.grade,.post-cover,.prose img,.prose pre,.prose code{border-radius:0!important}
+.pill,.btn{height:46px;padding:0 22px;font-family:var(--display);font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.pill.solid:hover,.btn.primary:hover{background:var(--ink)}
+.pill.line:hover,.btn.ghost:hover{background:var(--cherry);border-color:var(--cherry);color:#fff}
+.f{font-family:var(--display);font-size:15px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-color:transparent;padding:0 12px}
+.f.on{background:none!important;color:var(--cherry)!important;border-color:transparent!important;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+
+/* ---------- hero ---------- */
+.hero .name{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height:.8;font-size:clamp(84px,18.5vw,290px)}
+.hero .pill.badge{background:none;color:var(--paper);height:auto;padding:0;font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:.08em;text-transform:uppercase}
+.hero .pill.ghost{border-color:rgba(255,255,255,.7)}
+.links{font-family:var(--display);font-size:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- work first: a grid with one big piece ---------- */
+.work{padding-block:clamp(80px,9vw,140px)}
+.gallery{gap:20px;grid-auto-flow:dense}
+.gallery li{counter-increment:work}
+.gallery{counter-reset:work}
+.gallery li.big{grid-column:span 2;grid-row:span 2}
+.gallery li.big a{height:100%;display:flex;flex-direction:column}
+.gallery li.big figure{flex:1;aspect-ratio:auto;min-height:0;position:relative}
+.gallery li.big figure>*{position:absolute;inset:0}
+.gallery li.wide{grid-column:span 2}
+.gallery li.wide figure{aspect-ratio:auto;height:0;padding-bottom:calc(62.5% - 12.5px);position:relative}
+.gallery li.wide figure>*{position:absolute;inset:0}
+.gallery .cap{flex-direction:row!important;justify-content:flex-start;gap:12px;padding-top:10px;border-top:1px solid var(--ink);margin-top:10px}
+.gallery .cap::before{content:counter(work,decimal-leading-zero);font-family:var(--display);font-weight:600;color:var(--cherry);font-size:15px;min-width:22px}
+.gallery b{font-family:var(--display);font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.01em;line-height:1.1}
+.gallery small{margin-left:auto;font-size:14px}
+.gallery a:hover b{color:var(--cherry)}
+.more{border-top-color:var(--ink)}
+
+/* ---------- about ---------- */
+.about{border-top:1px solid var(--ink)}
+.facts{border-top-color:var(--ink)}
+
+/* ---------- services: a cherry block with butter type ---------- */
+.services{background:var(--cherry);color:var(--butter)}
+.services .eyebrow,.services .eyebrow::before{color:var(--butter)}
+.services .rows{border-top-color:var(--butter)}
+.services .rows li{border-bottom-color:rgba(255,237,173,.3)}
+.services .rows .n{color:var(--butter);opacity:.7;font-family:var(--display);font-size:16px}
+.services .rows h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(34px,4.2vw,64px);line-height:.95}
+.services .rows p{color:rgba(255,237,173,.85)}
+.services .rows li{transition:background .3s}
+.services .rows li:hover h3{color:#fff}
+
+/* ---------- for brands ---------- */
+.collab{background:var(--powder)}
+.stats a{border-color:var(--ink)}
+.stats b{font-family:var(--display);font-weight:800;font-size:44px;text-transform:uppercase}
+.formats,.formats li{border-color:rgba(42,28,24,.25)}
+.formats{border-top-color:var(--ink)}
+
+/* ---------- clients: names as type ---------- */
+.clients-sec{background:var(--cream)}
+.logos{border-top-color:var(--ink)}
+.logos b{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(26px,2.6vw,40px);line-height:1}
+.logos li{border-right-color:var(--ink)}
+
+/* ---------- developers ---------- */
+.dev{border-top:1px solid var(--ink)}
+.dev ul,.dev li{border-color:var(--ink)}
+.dev li{font-family:var(--display);font-size:20px;font-weight:600}
+
+/* ---------- road: keep the line, lose the sparkle ---------- */
+.road{background:var(--paper);border-top:1px solid var(--ink)}
+.road-tip{width:12px;height:12px;background:var(--cherry);font-size:0;color:transparent}
+.stops li::before{border-radius:0!important}
+.road-reels figcaption{border-top:1px solid var(--ink);margin-top:12px;padding-top:10px}
+.road-reels figcaption h3,.stops li h3{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:26px}
+.road-reels figcaption b,.stops li b{font-family:var(--display);font-size:15px}
+
+/* ---------- bundles: a price sheet, not four cards ---------- */
+.cards{gap:0;border-top:1px solid var(--paper)}
+.card{border:0;border-right:1px solid rgba(251,248,243,.22);padding:28px 24px 8px}
+.card:last-child{border-right:0}
+.card.hl{background:var(--butter);color:var(--ink)}
+.card .t{font-family:var(--display);font-size:17px;letter-spacing:.08em;opacity:1}
+.card .price{font-family:var(--display);font-weight:800;font-size:64px;letter-spacing:-.01em}
+.card .price small{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em}
+.card .pill{margin-bottom:20px}
+.card .pill.ghost{border-color:var(--paper)}
+.card.hl .pill.solid{background:var(--ink)}
+
+/* ---------- booking ---------- */
+.book{border-top:1px solid var(--ink)}
+.cal{border-color:var(--ink);background:var(--paper)}
+.cal-top b{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:26px}
+.days button{width:100%;max-width:48px}
+.days button.ok{background:none;border:1px solid var(--rule)}
+.days button.ok:hover{border-color:var(--ink);background:none}
+.days button.on{border-color:var(--cherry)}
+.time{font-family:var(--display);font-size:17px;font-weight:600}
+.book .intro .price-line{font-family:var(--display);font-size:20px;text-transform:uppercase;letter-spacing:.04em;color:var(--cherry)}
+
+/* ---------- journal & article lists ---------- */
+.journal{border-top:1px solid var(--ink)}
+.posts h3,.pl-title{font-family:var(--display);font-weight:700;font-size:clamp(26px,2.6vw,38px);line-height:1.02}
+.posts time,.post-list time{font-family:var(--display);font-size:15px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+ul.rates .price,ul.rates h3{font-family:var(--display);font-weight:700}
+ul.rates h3{font-size:clamp(22px,2.1vw,28px)}
+ul.rates .price{font-size:26px}
+.rates li.is-highlight{background:var(--butter);box-shadow:-24px 0 0 var(--butter),24px 0 0 var(--butter)}
+
+/* ---------- contact ---------- */
+.contact .h2{font-size:clamp(64px,11vw,180px);line-height:.85}
+section.contact img{filter:sepia(.35) brightness(.5) contrast(1.05)}
+.contact .mail{font-family:var(--display);font-size:22px;letter-spacing:.04em}
+footer{border-top:1px solid var(--ink);font-family:var(--display);font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+
+@media (max-width:1000px){
+  .gallery li.big{grid-column:span 2;grid-row:auto}
+  .gallery li.big figure{aspect-ratio:4/5}
+  .gallery li.big figure>*{position:static}
+  .gallery li.wide{grid-column:auto}
+  .gallery li.wide figure{height:auto;padding:0;aspect-ratio:4/5}
+  .gallery li.wide figure>*{position:static}
+  .card:nth-child(2n){border-right:0}
+  .card{border-bottom:1px solid rgba(251,248,243,.22)}
+}
+@media (max-width:600px){
+  .hero .name{font-size:25vw}
+  .gallery{gap:24px 12px}
+  .gallery b{font-size:17px}
+  .gallery small{display:none}
+  .card{border-right:0}
+  .h2{font-size:clamp(44px,13vw,64px)}
+  .logos li{border-right:0}
+}
